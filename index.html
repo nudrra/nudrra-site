@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nudrra | Premium Fragrances</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0e3b32;
+            --font-default: #f4efe6;
+            --font-secondary: #ffffff;
+            --secondary: #000000;
+            --accent: #c9a769;
+            --light-accent: rgba(201, 167, 105, 0.1);
+            --shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            color: var(--font-default);
+            background-color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(14, 59, 50, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(14, 59, 50, 0.1) 0%, transparent 20%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Logo */
+        header {
+            padding: 25px 0;
+            background-color: rgba(14, 59, 50, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(244, 239, 230, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            height: 65px;
+            width: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary);
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.3;
+        }
+
+        .logo-icon i {
+            font-size: 28px;
+            color: var(--font-default);
+            z-index: 1;
+        }
+
+        .logo-text {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--font-default);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        /* Premium Banner */
+        .banner {
+            background: 
+                linear-gradient(rgba(14, 59, 50, 0.85), rgba(14, 59, 50, 0.92)),
+                url('https://images.unsplash.com/photo-1543853121-5f7c5ce9ff33?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .banner-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .banner h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .banner p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--font-default);
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Links Section */
+        .links-section {
+            padding: 80px 0;
+            background-color: var(--secondary);
+            position: relative;
+        }
+
+        .links-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--font-default);
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .link-button {
+            background-color: rgba(14, 59, 50, 0.8);
+            border-radius: 15px;
+            padding: 28px 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            text-decoration: none;
+            color: var(--font-default);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(201, 167, 105, 0.2);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .link-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(201, 167, 105, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .link-button:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border-color: rgba(201, 167, 105, 0.4);
+        }
+
+        .link-button:hover::before {
+            opacity: 1;
+        }
+
+        .link-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--accent);
+            flex-shrink: 0;
+            border: 1px solid rgba(201, 167, 105, 0.3);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-button:hover .link-icon {
+            background-color: rgba(201, 167, 105, 0.2);
+            transform: scale(1.1);
+            color: var(--font-default);
+        }
+
+        .link-content {
+            flex-grow: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--font-default);
+            letter-spacing: 1px;
+        }
+
+        .link-description {
+            font-size: 1rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .link-arrow {
+            font-size: 1.2rem;
+            color: var(--accent);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: var(--transition);
+        }
+
+        .link-button:hover .link-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            background-color: var(--primary);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid rgba(201, 167, 105, 0.2);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            color: var(--font-default);
+            text-decoration: none;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .footer-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background-color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(244, 239, 230, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--font-default);
+            font-size: 1.3rem;
+            transition: var(--transition);
+            text-decoration: none;
+            border: 1px solid rgba(244, 239, 230, 0.1);
+        }
+
+        .social-link:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .copyright {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            padding-top: 30px;
+            border-top: 1px solid rgba(244, 239, 230, 0.1);
+            font-weight: 400;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .banner h1 {
+                font-size: 3.2rem;
+            }
+            
+            .links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 2.5rem;
+            }
+            
+            .banner {
+                padding: 80px 0;
+                background-attachment: scroll;
+            }
+            
+            .banner h1 {
+                font-size: 2.5rem;
+            }
+            
+            .banner p {
+                font-size: 1.1rem;
+            }
+            
+            .banner-subtitle {
+                font-size: 1rem;
+                letter-spacing: 5px;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .link-button {
+                padding: 24px 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .logo-text {
+                font-size: 2.2rem;
+            }
+            
+            .banner h1 {
+                font-size: 2rem;
+            }
+            
+            .banner-subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+            
+            .link-button {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .link-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+            
+            .footer-logo {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <!-- <div class="logo-icon">
+                    <img src="/Document.png">
+                </div> -->
+                <h1 class="logo-text">Nudrra</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Premium Banner -->
+    <section class="banner">
+        <div class="container">
+            <div class="banner-content">
+                <span class="banner-subtitle">Luxury Fragrances</span>
+                <h1>Essence of Timeless Elegance</h1>
+                <p>Discover Nudrra's exclusive collection of artisanal fragrances, meticulously crafted from rare ingredients to evoke memories and create lasting impressions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Links Section -->
+    <section class="links-section">
+        <div class="container">
+            <h2 class="section-title">Discover Nudrra</h2>
+            <div class="links-grid">
+                <!-- Online Boutique -->
+                <a href="#" class="link-button">
+                    <div class="link-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3 class="link-title">Online Boutique</h3>
+                        <p class="link-description">Explore our exclusive collection of premium fragrances</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Store Locator -->
+                <a href="#" class="link-button">
+                    <div class="link-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3 class="link-title">Store Locator</h3>
+                        <p class="link-description">Find our flagship stores and authorized retailers</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Fragrance Consultation -->
+                <a href="#" class="link-button">
+                    <div class="link-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3 class="link-title">Personal Consultation</h3>
+                        <p class="link-description">Book a one-on-one fragrance discovery session</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Our Story -->
+                <a href="#" class="link-button">
+                    <div class="link-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3 class="link-title">Our Heritage</h3>
+                        <p class="link-description">Discover the craftsmanship behind Nudrra fragrances</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Fragrance Journal -->
+                <a href="#" class="link-button">
+                    <div class="link-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3 class="link-title">Fragrance Journal</h3>
+                        <p class="link-description">Explore stories and insights from our perfumers</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Contact Us -->
+                <a href="#" class="link-button">
+                    <div class="link-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3 class="link-title">Concierge Service</h3>
+                        <p class="link-description">Personalized assistance from our fragrance experts</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">Nudrra</a>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Nudrra Luxury Fragrances. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Banner text animation
+            const bannerElements = document.querySelectorAll('.banner-subtitle, .banner h1, .banner p');
+            
+            bannerElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = `opacity 0.8s ease ${index * 0.2}s, transform 0.8s ease ${index * 0.2}s`;
+                
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 500 + (index * 200));
+            });
+            
+            // Link button hover effects
+            const linkButtons = document.querySelectorAll('.link-button');
+            
+            linkButtons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.link-icon');
+                    icon.style.transform = 'scale(1.15) rotate(5deg)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.link-icon');
+                    icon.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+            
+            // Parallax effect for banner
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const banner = document.querySelector('.banner');
+                const rate = scrolled * 0.5;
+                
+                banner.style.backgroundPosition = `center ${rate}px`;
+            });
+            
+            // Add subtle animation to logo
+            const logoIcon = document.querySelector('.logo-icon i');
+            
+            setInterval(() => {
+                logoIcon.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    logoIcon.style.transform = 'scale(1)';
+                }, 300);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
